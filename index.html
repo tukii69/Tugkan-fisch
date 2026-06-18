@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ist Tugkan ein Fisch?</title>
+  <style>
+    :root {
+      --pink: #ff4fa3;
+      --hot: #ff147f;
+      --soft: #ffe0f0;
+      --dark: #25111d;
+      --white: #fff8fc;
+      --purple: #7b2cff;
+      --yellow: #ffe66d;
+      --green: #46d37a;
+      --blue: #49b6ff;
+      --shadow: 0 24px 60px rgba(116, 13, 67, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.95) 0 8%, transparent 22%),
+        radial-gradient(circle at 85% 18%, rgba(255,230,109,0.55) 0 7%, transparent 20%),
+        radial-gradient(circle at 15% 88%, rgba(123,44,255,0.20) 0 10%, transparent 28%),
+        linear-gradient(135deg, #ffbedc 0%, #ffc8ef 42%, #fff1fb 100%);
+    }
+
+    .bg-dot {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 20, 127, 0.22);
+      animation: floatDot 9s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-dot:nth-child(1) { left: 8%; top: 14%; animation-delay: .2s; }
+    .bg-dot:nth-child(2) { left: 74%; top: 9%; animation-delay: 1.4s; width: 28px; height: 28px; }
+    .bg-dot:nth-child(3) { left: 89%; top: 65%; animation-delay: .8s; }
+    .bg-dot:nth-child(4) { left: 18%; top: 72%; animation-delay: 2s; width: 24px; height: 24px; }
+    .bg-dot:nth-child(5) { left: 54%; top: 85%; animation-delay: 1.1s; }
+
+    @keyframes floatDot {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(16px, -24px, 0) scale(1.25); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .card {
+      position: relative;
+      width: min(920px, 100%);
+      padding: clamp(24px, 5vw, 54px);
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      border-radius: 42px;
+      background: rgba(255, 248, 252, 0.82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -80px auto auto -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 79, 163, 0.18);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(123, 44, 255, 0.12);
+    }
+
+    .topline {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--hot);
+      font-weight: 900;
+      box-shadow: 0 12px 34px rgba(255, 20, 127, 0.14);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(42px, 8vw, 84px);
+      line-height: .94;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .highlight {
+      color: var(--hot);
+      text-shadow: 0 6px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 2;
+      margin: 22px 0 0;
+      font-size: clamp(17px, 2.6vw, 22px);
+      color: rgba(37, 17, 29, 0.72);
+      font-weight: 700;
+    }
+
+    .fish-zone {
+      position: relative;
+      z-index: 2;
+      margin: 26px auto 12px;
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 34px);
+      flex-wrap: wrap;
+    }
+
+    .fish {
+      font-size: clamp(44px, 10vw, 92px);
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,.12));
+      animation: swim 2.4s ease-in-out infinite;
+    }
+
+    .fish:nth-child(2) { animation-delay: .4s; transform: scaleX(-1); }
+    .fish:nth-child(3) { animation-delay: .9s; }
+
+    @keyframes swim {
+      0%, 100% { translate: 0 0; rotate: -4deg; }
+      50% { translate: 0 -16px; rotate: 7deg; }
+    }
+
+    .buttons {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 1000;
+      letter-spacing: -0.03em;
+      transition: transform .16s ease, filter .16s ease, box-shadow .16s ease, opacity .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active { transform: scale(.98); }
+
+    .yes-btn {
+      min-height: 96px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--hot), #ff73ba);
+      color: white;
+      font-size: clamp(28px, 6vw, 58px);
+      box-shadow: 0 24px 44px rgba(255, 20, 127, .33);
+      text-transform: uppercase;
+    }
+
+    .yes-btn:hover { transform: translateY(-4px) rotate(-1deg); filter: saturate(1.15); }
+
+    .no-btn {
+      min-height: 96px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #121212, #453341);
+      color: white;
+      font-size: clamp(28px, 5vw, 52px);
+      box-shadow: 0 24px 44px rgba(37, 17, 29, .24);
+    }
+
+    .no-btn:hover { transform: translateY(-4px) rotate(1deg); }
+
+    .status {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      border: 2px dashed rgba(255, 20, 127, .22);
+      color: rgba(37, 17, 29, .74);
+      font-weight: 850;
+    }
+
+    .status strong { color: var(--hot); }
+
+    .only-no .yes-btn {
+      display: none;
+    }
+
+    .only-no .buttons {
+      grid-template-columns: 1fr;
+    }
+
+    .only-no .no-btn {
+      min-height: 120px;
+      font-size: clamp(36px, 8vw, 76px);
+      background: linear-gradient(135deg, #21bd62, #75e895);
+      color: #071b0e;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(37, 17, 29, 0.38);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: min(560px, 100%);
+      border-radius: 38px;
+      background: linear-gradient(135deg, #fff 0%, #ffe2f2 100%);
+      padding: clamp(24px, 6vw, 44px);
+      border: 3px solid #fff;
+      box-shadow: 0 30px 90px rgba(37, 17, 29, .35);
+      text-align: center;
+      transform-origin: center;
+      animation: pop .24s ease-out;
+    }
+
+    @keyframes pop {
+      from { transform: scale(.86); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-emoji {
+      font-size: 72px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: clamp(32px, 7vw, 54px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .modal p {
+      margin: 18px 0 0;
+      font-size: 18px;
+      font-weight: 850;
+      color: rgba(37,17,29,.72);
+    }
+
+    .modal button {
+      margin-top: 24px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: var(--hot);
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 16px 28px rgba(255,20,127,.24);
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti, .boom, .spark {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .confetti {
+      width: 12px;
+      height: 18px;
+      border-radius: 4px;
+      animation: fall 1.8s ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-30px) rotate(0); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(740deg); opacity: 0; }
+    }
+
+    .boom {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 8px rgba(255,230,109,.22), 0 0 42px rgba(255,230,109,.95);
+      animation: explode .9s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(.2); opacity: 1; }
+      65% { transform: scale(9); opacity: .95; }
+      100% { transform: scale(14); opacity: 0; }
+    }
+
+    .result-panel {
+      display: none;
+      position: relative;
+      z-index: 3;
+      margin-top: 28px;
+      padding: clamp(20px, 4vw, 34px);
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,244,251,.88));
+      border: 3px solid rgba(255,255,255,.9);
+      box-shadow: 0 22px 44px rgba(37,17,29,.14);
+      text-align: center;
+    }
+
+    .result-panel.show { display: block; }
+
+    .result-panel h2 {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 58px);
+      line-height: 1;
+      color: var(--hot);
+      letter-spacing: -0.05em;
+    }
+
+    .result-panel p {
+      margin: 16px 0 0;
+      font-weight: 900;
+      font-size: clamp(16px, 3vw, 22px);
+      color: rgba(37,17,29,.76);
+    }
+
+    .onion-person {
+      width: min(250px, 68vw);
+      aspect-ratio: 1 / 1.08;
+      margin: 22px auto 0;
+      position: relative;
+      animation: sillyDance .9s ease-in-out infinite;
+    }
+
+    @keyframes sillyDance {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-8px); }
+    }
+
+    .head {
+      position: absolute;
+      left: 50%;
+      top: 32%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: #ffd2ad;
+      border: 5px solid #211018;
+      box-shadow: 0 14px 0 rgba(0,0,0,.08);
+    }
+
+    .onion {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 98px;
+      height: 112px;
+      border-radius: 52% 48% 58% 42% / 55% 52% 48% 45%;
+      background: radial-gradient(circle at 35% 35%, #fff6d9 0 20%, #d8b0ff 21% 65%, #9f6bff 66% 100%);
+      border: 5px solid #211018;
+      z-index: 2;
+    }
+
+    .onion::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -28px;
+      width: 34px;
+      height: 42px;
+      border: 5px solid #211018;
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0;
+      transform: translateX(-50%) rotate(-8deg);
+      background: #7fe39a;
+    }
+
+    .eye {
+      position: absolute;
+      top: 46px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #211018;
+    }
+
+    .eye.left { left: 30px; }
+    .eye.right { right: 30px; }
+
+    .mouth {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      width: 44px;
+      height: 20px;
+      border-radius: 0 0 30px 30px;
+      border: 5px solid #211018;
+      border-top: 0;
+      transform: translateX(-50%);
+    }
+
+    .body {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 156px;
+      height: 116px;
+      border-radius: 42px 42px 30px 30px;
+      background: linear-gradient(135deg, var(--hot), #ff92c8);
+      border: 5px solid #211018;
+      z-index: -1;
+    }
+
+    .speech {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: #fff;
+      font-weight: 1000;
+      box-shadow: 0 10px 28px rgba(37,17,29,.10);
+    }
+
+    .shake {
+      animation: shake .35s linear;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    @media (max-width: 680px) {
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .yes-btn, .no-btn {
+        min-height: 86px;
+      }
+
+      .card {
+        border-radius: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-dot"></div>
+  <div class="bg-dot"></div>
+  <div class="bg-dot"></div>
+  <div class="bg-dot"></div>
+  <div class="bg-dot"></div>
+
+  <main class="wrap">
+    <section class="card" id="card">
+      <div class="topline">🐟 Maya-Test 3000</div>
+      <h1>Ist Tugkan <span class="highlight">ein Fisch?</span></h1>
+      <p class="subtitle">Maya, jetzt musst du dich entscheiden. Eine Antwort ist gefährlich. Eine Antwort ist korrekt.</p>
+
+      <div class="fish-zone" aria-hidden="true">
+        <div class="fish">🐟</div>
+        <div class="fish">🐠</div>
+        <div class="fish">🐡</div>
+      </div>
+
+      <div class="buttons" id="buttons">
+        <button class="yes-btn" id="yesBtn" type="button">JA</button>
+        <button class="no-btn" id="noBtn" type="button">NEIN</button>
+      </div>
+
+      <div class="status" id="status">
+        Anzeige: <strong>Noch keine Entscheidung.</strong>
+      </div>
+
+      <div class="result-panel" id="resultPanel">
+        <h2>Glückwunsch, Maya!</h2>
+        <p>Du bist doch nicht so dumm und hast dich richtig entschieden. Tugkan ist natürlich kein Fisch.</p>
+
+        <div class="onion-person" aria-label="Karikatur mit Zwiebel auf dem Kopf">
+          <div class="onion"></div>
+          <div class="head">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="body"></div>
+        </div>
+
+        <div class="speech">Maya mit Zwiebel auf dem Kopf 🧅</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="modalBox">
+      <span class="modal-emoji" id="modalEmoji">🐟</span>
+      <h2 id="modalTitle">Ne Maya...</h2>
+      <p id="modalText">Du bist ein Fisch und stinkst.</p>
+      <button id="modalButton" type="button">Mund zu, ich drücke Nein</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration"></div>
+
+  <script>
+    const card = document.getElementById('card');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const buttons = document.getElementById('buttons');
+    const statusBox = document.getElementById('status');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalBox = document.getElementById('modalBox');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalEmoji = document.getElementById('modalEmoji');
+    const modalButton = document.getElementById('modalButton');
+    const celebration = document.getElementById('celebration');
+    const resultPanel = document.getElementById('resultPanel');
+
+    let yesClicks = 0;
+    let lockedToNo = false;
+
+    function showModal({ emoji, title, text, buttonText, afterClose }) {
+      modalEmoji.textContent = emoji;
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modalButton.textContent = buttonText;
+      modalBackdrop.classList.add('show');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      modalBox.classList.remove('shake');
+      void modalBox.offsetWidth;
+      modalBox.classList.add('shake');
+
+      modalButton.onclick = () => {
+        modalBackdrop.classList.remove('show');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        if (typeof afterClose === 'function') afterClose();
+      };
+    }
+
+    function forceOnlyNo() {
+      lockedToNo = true;
+      card.classList.add('only-no');
+      yesBtn.setAttribute('disabled', 'disabled');
+      yesBtn.setAttribute('aria-hidden', 'true');
+      noBtn.textContent = 'NEIN, TUGKAN IST KEIN FISCH';
+      statusBox.innerHTML = 'Anzeige: <strong>Maya wollte JA drücken. Falsch. Jetzt bleibt nur noch NEIN.</strong>';
+    }
+
+    yesBtn.addEventListener('click', () => {
+      yesClicks++;
+      statusBox.innerHTML = 'Anzeige: <strong>Maya hat JA gedrückt. Sehr gefährliche Entscheidung.</strong>';
+
+      if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+
+      showModal({
+        emoji: '🐟',
+        title: 'Ne Maya...',
+        text: yesClicks === 1
+          ? 'Du bist ein Fisch und stinkst. Mund zu, du stinkst.'
+          : 'Schon wieder JA? Mund zu, du stinkst wirklich.',
+        buttonText: 'Okay... ich nehme Nein',
+        afterClose: forceOnlyNo
+      });
+    });
+
+    noBtn.addEventListener('click', () => {
+      statusBox.innerHTML = 'Anzeige: <strong>Maya hat NEIN gedrückt. Richtige Entscheidung.</strong>';
+      resultPanel.classList.add('show');
+      card.classList.add('only-no');
+      noBtn.textContent = 'RICHTIG GEWÄHLT ✅';
+      noBtn.disabled = true;
+      launchCelebration();
+      playBooms();
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    function launchCelebration() {
+      celebration.innerHTML = '';
+      const colors = ['#ff147f', '#ffe66d', '#49b6ff', '#46d37a', '#7b2cff', '#ffffff'];
+
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-30px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.45) + 's';
+        piece.style.animationDuration = (1.4 + Math.random() * 1.5) + 's';
+        celebration.appendChild(piece);
+      }
+
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => createBoom(), i * 160);
+      }
+    }
+
+    function createBoom() {
+      const boom = document.createElement('div');
+      boom.className = 'boom';
+      boom.style.left = (8 + Math.random() * 84) + 'vw';
+      boom.style.top = (12 + Math.random() * 55) + 'vh';
+      boom.style.background = Math.random() > .5 ? 'var(--yellow)' : 'var(--hot)';
+      celebration.appendChild(boom);
+      setTimeout(() => boom.remove(), 1100);
+    }
+
+    function playBooms() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const now = ctx.currentTime;
+        [0, .18, .36].forEach((delay, index) => {
+          const oscillator = ctx.createOscillator();
+          const gain = ctx.createGain();
+          oscillator.type = 'sawtooth';
+          oscillator.frequency.setValueAtTime(90 - index * 16, now + delay);
+          gain.gain.setValueAtTime(.001, now + delay);
+          gain.gain.exponentialRampToValueAtTime(.18, now + delay + .03);
+          gain.gain.exponentialRampToValueAtTime(.001, now + delay + .22);
+          oscillator.connect(gain);
+          gain.connect(ctx.destination);
+          oscillator.start(now + delay);
+          oscillator.stop(now + delay + .24);
+        });
+      } catch (error) {
+        // Sound ist nur ein Bonus. Die Seite funktioniert auch ohne Audio.
+      }
+    }
+  </script>
+</body>
+</html>
